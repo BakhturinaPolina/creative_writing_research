@@ -1,0 +1,7 @@
+language,mode,assignments,unique_passages,books_with_hits,eligible_words,eligible_paragraphs,analysis_books
+en,strict_proxy,3944,3193,306,34218544,315302,442
+en,core_proxy,8588,6008,390,34218544,315302,442
+en,broad_frozen,10643,7380,407,34218544,315302,442
+de,strict_proxy,859,646,59,4619105,42623,67
+de,core_proxy,1298,904,67,4619105,42623,67
+de,broad_frozen,1380,941,67,4619105,42623,67
