@@ -1,0 +1,16 @@
+language,retrieval_concept_id,pattern,assignments,unique_passages,books,has_specific_regex,has_strong_lexical,both,regex_without_strong_lexical,neither,single_specific_pattern_without_strong_lexical,regex_overlaps_strong_lexical
+en,focalization_zero,regex:focalization_zero,1016,1016,199,1016,252,252,764,0,764,252
+en,grammatical_first_person,regex:grammatical_person,2487,2487,328,2487,846,846,1641,0,1641,839
+en,grammatical_second_person,regex:grammatical_person,550,550,169,550,108,108,442,0,442,107
+en,grammatical_third_person,regex:grammatical_person,2023,2023,292,2023,500,500,1523,0,1523,498
+en,switching_consistency,regex:switching_consistency,48,48,14,48,48,48,0,0,0,48
+en,thought_representation,regex:thought_representation,42,42,14,42,42,42,0,0,0,42
+de,focalization_zero,regex:omniscient_de,132,132,34,132,7,7,125,0,125,4
+de,grammatical_first_person,regex:grammatical_first_person,243,243,46,243,205,205,38,0,38,205
+de,grammatical_second_person,regex:grammatical_second_person,6,6,3,6,6,6,0,0,0,6
+de,grammatical_third_person,regex:grammatical_third_person,68,68,31,68,20,20,48,0,48,16
+de,stance_figural,regex:personal_erzaehl,74,74,17,74,24,24,50,0,50,24
+de,stance_narratorial,regex:auktorial,103,103,25,103,7,7,96,0,96,7
+de,switching_consistency,regex:switching_consistency,94,94,29,94,85,85,9,0,9,85
+de,thought_representation,regex:thought_representation,52,52,19,52,25,25,27,0,27,25
+de,voice_heterodiegetic,regex:voice_heterodiegetic,1,1,1,1,1,1,0,0,0,1

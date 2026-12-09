@@ -1,0 +1,3 @@
+language,assignments,unique_passages,books,has_specific_regex,has_strong_lexical,both,regex_without_strong_lexical,neither,single_specific_pattern_without_strong_lexical,regex_overlaps_strong_lexical,core_proxy_passages,strong_lexical_proxy_passages,core_minus_strong_lexical_passages,strong_lexical_proxy_books
+en,10643,7380,407,6166,4218,1796,4370,2055,4370,1786,6008,3378,2630,309
+de,1380,941,67,773,905,380,393,82,393,373,904,681,223,62
