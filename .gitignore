@@ -20,8 +20,8 @@ Untitled
 # Jupyter
 .ipynb_checkpoints/
 
-# Timestamped run logs (keep the empty logs/ folder via .gitkeep)
-logs/*.log
+# Local run logs
+logs/
 
 # Raw harvests are re-fetchable; keep folder placeholders only
 data/raw/**
@@ -29,9 +29,15 @@ data/raw/**
 !data/raw/*/
 !data/raw/**/.gitkeep
 
-# Colleague and manually curated inputs cannot be re-fetched: track them
-!data/raw/colleague_openlibrary/**
-!data/raw/seed_corpus/**
+# Keep working bibliographies and review materials local.
+book_filtering_script_and_results/
+data/interim/final_lists/review_*.csv
+data/interim/fulltext/title_author_review.csv
+docs/research_plan.md
+docs/research_log.md
+docs/candidate_lists.md
+docs/lexical_retrieval_finalization_plan.md
+docs/lexical_retrieval_v05_analysis_plan.md
 
 # Copyrighted full texts: never commit (§60d UrhG, no redistribution)
 data/interim/creative_writing/

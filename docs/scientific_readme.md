@@ -2,7 +2,7 @@
 
 Corpus construction, historical validation and semantic retrieval.
 
-Status: protocol draft v0.1 (2026-10-08). The decisions marked *provisional* are listed in the decision register in [research_log.md](research_log.md).
+This October 2026 protocol describes the original study design. For the completed descriptive analysis, see [Methods and denominators](analysis_methodology_v2.md).
 
 ---
 
@@ -125,7 +125,7 @@ The target statement:
 5. **Google Books, Internet Archive, HathiTrust, Project Gutenberg and repositories** for discovery, tables of contents and legally accessible full texts.
 6. **Citation chaining:** bibliographies of major manuals and of histories of literary advice. This finds material that terminology-based searches miss.
 
-Existing inputs: the colleague's OpenLibrary scrape (EN 6,442 / DE 824 records) and the 100-title seed bibliography. See [candidate_lists.md](candidate_lists.md).
+Existing inputs: the colleague's OpenLibrary scrape (EN 6,442 / DE 824 records) and the 100-title seed bibliography. These inputs are maintained locally.
 
 Every catalogue hit keeps `source`, `source_query` and `retrieval_date`. The query-hit table is kept separately from the deduplicated book table, so that the productivity of each query can be measured.
 
@@ -276,4 +276,4 @@ These are aggregated by year, decade, language, country, original vs translation
 - `logs/`: timestamped CLI run logs
 - `data/raw/`: untouched inputs and API responses
 - `data/interim/`: working tables (see `data/interim/README.md`); `data/processed/`: final tables
-- `docs/`: this protocol, [research_plan.md](research_plan.md), [research_log.md](research_log.md), [candidate_lists.md](candidate_lists.md)
+- `docs/` contains the protocol, retrieval documentation and analysis methods.

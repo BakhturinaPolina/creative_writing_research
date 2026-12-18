@@ -6,7 +6,7 @@ Raw inputs stay under `data/raw/` and are never edited. Everything here is deriv
 
 | Folder | What belongs here |
 |---|---|
-| [`final_lists/`](final_lists/) | **Colleague review**: true-union audit table, tiered feeds, review CSVs, dedupe log |
+| [`final_lists/`](final_lists/) | **Colleague review**: true-union audit table, tiered feeds, local review CSVs, dedupe log |
 | [`catalogue/`](catalogue/) | Migrated master-schema tables and broader auto-prescreen lists (provenance; do not review here first) |
 | [`filtered_openlibrary/`](filtered_openlibrary/) | Manually cleaned subsets of the colleague Open Library scrapes (UTF-8) |
 | [`dnb/`](dnb/) | DNB SRU hit tables (title harvests + seed-gap lookups) |
@@ -17,7 +17,7 @@ Raw inputs stay under `data/raw/` and are never edited. Everything here is deriv
 
 ## Final lists (`final_lists/`) — start here for review
 
-**Colleagues:** open **`review_en.csv`** / **`review_de.csv`** only. Other interim folders are discovery provenance for coders.
+The review CSVs are generated locally from the [candidate lists](../../src/candidates/README.md) and excluded from version control.
 
 | File | Role |
 |---|---|

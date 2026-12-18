@@ -1,8 +1,14 @@
-# Classifier and analysis (research plan weeks 19–24)
+# Narrative perspective analysis
 
-Train a POV passage classifier, run it on the full accessible corpus, and compute book- and decade-level measures for the research questions.
+Start with the [methods](../../docs/analysis_methodology_v2.md) and [full analysis notebook](../../notebooks/06_narrative_perspective_full_analysis.ipynb).
 
-So far this folder holds descriptive book-level tables for English and German. The classifier and the measures in `docs/scientific_readme.md` sections 9–11 are still to come.
+- [run_np_v2.py](run_np_v2.py) builds the bilingual tables from the frozen retrieval outputs.
+- [analysis_v2.py](analysis_v2.py) implements the book-level comparisons, standardization and sensitivity checks.
+- [strict_broad_proxy.py](strict_broad_proxy.py) and [regex_evidence_audit.py](regex_evidence_audit.py) inspect which terms and patterns support the retained assignments. See the [reproduction commands](../../README.md#reproduce-the-evidence-audit).
+
+## Earlier book-level exploration
+
+These commands describe the initial corpus statistics. The bilingual comparison above uses a later dictionary and a separate analysis set.
 
 ```bash
 python -m src.analysis.corpus_stats                # English book-level table

@@ -1,71 +1,46 @@
-# Creative-writing corpus history
+# Narrative Perspective in English and German Creative Writing Manuals
 
-Two outputs:
+*Polina Bakhturina · Research in progress*
 
-1. An evidence-based argument for the corpus temporal range.
-2. A master bibliographic table from which the corpus is selected.
+**Do English and German manuals teach perspective differently, or do we find it differently?**
 
-Google Ngrams show when terminology becomes culturally visible. Library catalogues show when relevant books actually appear. Both are needed.
+A manual can explain who sees an event without using the term *focalization*. A search for technical terms alone can therefore miss practical advice. This project compares the language of writing instruction and measures how much the comparison depends on the books and expressions included.
 
-This is the corpus-history part of a larger project on how narrative perspective (POV) is taught in English and German writing manuals.
+[Study methods](docs/analysis_methodology_v2.md) · [Analysis notebook](notebooks/06_narrative_perspective_full_analysis.ipynb) · [Bilingual dictionary](config/pov_lexicon_psyper_en_de_v0.3.yml) · [Evidence audit](docs/regex_evidence_audit_20261210.md)
 
-## Documentation
+## What the search found
 
-- [docs/scientific_readme.md](docs/scientific_readme.md): research questions, corpus definition, methods
-- [docs/research_plan.md](docs/research_plan.md): 24-week plan
-- [docs/research_log.md](docs/research_log.md): progress log and decision register
-- [docs/candidate_lists.md](docs/candidate_lists.md): existing candidate lists (colleague OpenLibrary data, seed corpus) and their cleaning plan
+The dictionary covers 36 concepts. A paragraph can match several concepts, so the table counts each retrieved paragraph once.
 
-## Setup
+| Collection | Searchable books | Searchable words | Retrieved paragraphs | Per 10,000 words |
+|---|---:|---:|---:|---:|
+| English | 442 | 34,218,544 | 7,380 | 2.16 |
+| German | 67 | 4,619,105 | 941 | 2.04 |
 
-```bash
-python3 -m venv .venv          # if ensurepip is missing: python3 -m venv --without-pip .venv, then bootstrap pip with get-pip.py
-source .venv/bin/activate
-pip install -r requirements.txt
-cp .env.example .env           # only needed for WorldCat
-```
+The overall rates are close. The evidence behind them differs. When we count only paragraphs with a retained strong academic term, **43%** of English matches and **69%** of German matches remain. This retrospective filter shows how strongly the comparison depends on vocabulary. Human review is still needed to establish which passages actually teach each concept.
 
-`requirements.lock.txt` records the exact versions last used.
+[Corpus counts](reports/tables/02_corpus_overview.csv) · [Retrieval coverage](reports/tables/02_retrieval_coverage.csv) · [Filter definitions](docs/strict_broad_retrieval_audit_20261210.md) · [Filter counts](reports/tables/strict_broad_audit/strict_broad_proxy_summary.csv)
 
-## Layout
+## How to interpret the comparison
 
-- `config/`: Ngram terms, catalogue queries, inclusion rules, bilingual POV lexicon (`pov_lexicon.yml`).
-- `src/`: code grouped by research-plan phase (each folder has a short README):
-  - `common/` — paths, logging, schema, normalize, prescreen
-  - `candidates/` — migrate colleague lists + build final candidate lists (weeks 3–4)
-  - `ngrams/` — Google Books Ngram figures (week 5)
-  - `catalogue/` — DNB, HeBIS, Open Library harvest (weeks 5–7)
-  - `merge_enrich/`, `publication/`, `access/`, `fulltext/`, `retrieval/`, `annotation/`, `analysis/` — later phases (stubs / README only for now)
-- `logs/`: timestamped run logs from every CLI (files are gitignored; folder is kept).
-- `data/raw/`: untouched inputs and API responses. API responses are not tracked by git; `colleague_openlibrary/` (including `scripts/`) and `seed_corpus/` are tracked because they cannot be re-fetched.
-- `docs/`: protocol, plan, log.
-- `data/interim/`: working tables — see [`data/interim/README.md`](data/interim/README.md).
-- `data/processed/`: final analysis tables.
-- `notebooks/`, `figures/`: exploration and plots.
+**Which books contribute most?** Fiction manuals account for 65.5% of searchable English words and 45.8% of German words. The [composition table](reports/tables/02_corpus_composition_by_group.csv) shows the mix of book types. The [standardized rates](reports/tables/02_standardized_frequencies.csv) give each category the same weight across languages.
 
-## Run order
+**Which concepts appear together?** After excluding unusually long passages, first- and third-person terms occur together in 859 English paragraphs across 216 books. In 39 of those paragraphs the matching spans overlap. The [pair table](reports/tables/02_concept_cooccurrence_pairs_en_no_extreme.csv) distinguishes shared wording from separate cues. Whether a manual explicitly compares the two perspectives requires reading the passage.
+
+## From books to evidence
+
+1. [Corpus preparation](src/fulltext/README.md) extracts and cleans the main text. The [coverage audit](docs/corpus_coverage_audit.md) documents exclusions. Paragraphs need at least 40 characters. Books without matches remain in the denominator.
+2. [Retrieval](src/retrieval/README.md) combines dictionary search with a separate BM25 ranking. The counts above use the frozen v0.3 lexical results from 22 November 2026. The [v0.5 evaluation design](docs/lexical_retrieval_v05_report.md) uses those same results.
+3. [Analysis](src/analysis/README.md) compares frequencies, dispersion and co-occurrence. [Sensitivity analyses](reports/tables/02_sensitivity_analysis.csv) show how results change with different inclusion rules.
+
+## Reproduce the evidence audit
+
+From the repository root, run these commands with Python 3. They use the standard library and the tracked assignment tables. Both scripts check the input hashes and write aggregate CSVs to [the audit directory](reports/tables/strict_broad_audit/).
 
 ```bash
-python -m src.ngrams.ngrams --group english_corpus_terms --corpus en
-python -m src.ngrams.ngrams --group german_corpus_terms --corpus de
-python -m src.catalogue.dnb --query 'tit="kreatives schreiben"' --max-pages 2
-python -m src.candidates.migrate_candidates          # → data/interim/catalogue/
-python -m src.candidates.build_final_lists           # → data/interim/final_lists/ (union + review)
-python -m src.catalogue.openlibrary --lang de --max-pages 1
-python -m src.catalogue.hebis --isbn 9780226616551 --max-pages 1
+python3 -m unittest discover -s tests/retrieval -p 'test_regex_evidence_audit.py'
+python3 -m src.analysis.strict_broad_proxy
+python3 -m src.analysis.regex_evidence_audit
 ```
 
-Full texts (books are gitignored; see [`src/fulltext/README.md`](src/fulltext/README.md)):
-
-```bash
-python -m src.fulltext.inventory --move   # manifest + originals → data/raw/books/
-python -m src.fulltext.prescreen_books    # corpus_role per book (overrides: config/book_role_overrides.csv)
-python -m src.fulltext.reorganize_books   # Title - Author names + primary/review/comparison/negative/
-python -m src.fulltext.stage_title_review # pending title fixes → en/_title_review/{confidence}/
-python -m src.fulltext.sync_raw_layout    # after hand moves/renames: sync manifest + overrides
-python -m src.fulltext.extract_ebook      # round 1 → data/interim/fulltext/json/ + spotcheck_round1.md
-```
-
-Colleagues reviewing candidates: open `data/interim/final_lists/review_{en,de}.csv` (see [`data/interim/README.md`](data/interim/README.md)).
-
-Status: `ngrams`, `dnb`, `hebis`, `openlibrary`, `migrate_candidates`, `build_final_lists` and `backfill_isbn` work. `worldcat`, `deduplicate` and `publication_stats` are stubs.
+For the wider analysis, see the [environment requirements](requirements.txt) and [regeneration steps](docs/analysis_methodology_v2.md#regenerate). Rebuilding the corpus from scratch requires the original books and working bibliographies, which are outside this checkout.
