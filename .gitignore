@@ -56,3 +56,11 @@ data/interim/retrieval/*_passages.csv
 data/interim/retrieval/*_passages_*.csv
 data/interim/retrieval/german_audit_review_v04_passages.csv
 data/interim/fulltext/danil_*
+
+# Private annotation exports and local credentials
+/data/local/
+/data/interim/retrieval/*_with_text.csv
+/data/interim/retrieval/*_text_export.csv
+/data/interim/retrieval/*_review_local.csv
+*.pem
+*.key

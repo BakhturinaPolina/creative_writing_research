@@ -6,7 +6,7 @@ The main methodological challenge is that a manual can explain a narrative techn
 
 ## Corpus and methods
 
-The searchable corpus contains 442 English and 67 German books. It includes practical fiction manuals, teaching and genre-specific guides, and a comparison group of theoretical and academic texts.
+Of 581 listed books, 509 have searchable text: 442 English (34.22 million eligible words) and 67 German (4.62 million eligible words). It includes practical fiction manuals, teaching and genre-specific guides, and a comparison group of theoretical and academic texts.
 
 **Corpus preparation.** The pipeline combines catalogue records and curated bibliographies, extracts the main text from digital books and splits it into paragraphs. Both languages use the same eligibility rules. The analysis retains books with no matches when calculating corpus frequencies.
 
@@ -29,3 +29,7 @@ python3 -m src.analysis.regex_evidence_audit
 ```
 
 The scripts verify the input hashes and write seven CSV tables to `reports/tables/strict_broad_audit/`. They examine matches already found by the original search. Running retrieval again requires the source texts, which are excluded from the repository. The [methods](docs/analysis_methodology_v2.md) describe the corpus snapshot, frequency calculations and sensitivity analyses.
+
+## Public materials and audit
+
+See the [portfolio audit](docs/portfolio-audit.md) for denominator checks, release limitations and automated checks.
