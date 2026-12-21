@@ -33,3 +33,17 @@ The scripts verify the input hashes and write seven CSV tables to `reports/table
 ## Public materials and audit
 
 See the [portfolio audit](docs/portfolio-audit.md) for denominator checks, release limitations and automated checks.
+
+## Repository guide
+
+- [Research design and methods](docs/README.md)
+- [Data availability](data/README.md)
+- [Analysis notebooks](notebooks/README.md)
+- [Reports and tables](reports/README.md)
+- [Development history](archive/development/README.md)
+
+![Research framework](docs/figures/framework.svg)
+
+## Rights and citation
+
+See [LICENSE](LICENSE) for its stated scope. No license to redistribute third-party book texts is granted. Cite the repository using [CITATION.cff](CITATION.cff). Funding identifiers and contributor attribution require confirmation before release.

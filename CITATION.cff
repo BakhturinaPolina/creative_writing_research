@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it."
+title: "Narrative Perspective in English and German Creative Writing Manuals"
+type: software
+authors:
+  - family-names: Bakhturina
+    given-names: Polina
+repository-code: "https://github.com/BakhturinaPolina/creative_writing_research"
