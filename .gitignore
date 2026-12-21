@@ -64,3 +64,9 @@ data/interim/fulltext/danil_*
 /data/interim/retrieval/*_review_local.csv
 *.pem
 *.key
+
+# Superseded exact BM25 aliases
+/data/processed/pov_passage_candidates_en.csv
+/data/processed/pov_passage_candidates_de.csv
+/data/processed/pov_passage_candidates_en.meta.json
+/data/processed/pov_passage_candidates_de.meta.json

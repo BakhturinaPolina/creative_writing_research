@@ -11,3 +11,9 @@ Headers of manual evaluation CSVs, German review CSVs, the EN passage manifest a
 ## Automated checks
 
 The portfolio workflow checks Python syntax, notebook JSON and common credential/privacy patterns without printing matched values, and runs the regex audit unit test. Pattern matches are not legal findings; binary files and Git history are not scanned. CI execution remains to be verified. No statistical outputs or HTML atlas were modified.
+
+## Follow-up audit
+
+CI run 50895518691 passed, including four unit tests. Warnings included three email-bearing files, three notebooks with outputs and local paths in metadata and historical exports. No credential pattern triggered a failure. Six targeted metadata files were reviewed for home-directory paths; matching usernames were replaced with REDACTED where present. Four exact BM25 aliases were removed after Git blob equality checks; canonical files remain. Legacy consumers of alias paths may require migration. Historical HTML and notebooks remain unchanged pending content review.
+
+The strict/core/broad table confirms EN unique passage counts 3193/6008/7380. These are nested lexical proxies, not validated precision levels. The family frequency table uses deduplicated passages per family; e.g. 5178 / 34218544 * 10000 = 1.5132 for English perspective/person. The pair table reports raw co-occurrence, support, Jaccard and conditional rates, not adjusted expected counts; do not conflate these with adjusted analyses. Full graph and bootstrap verification remains outstanding.

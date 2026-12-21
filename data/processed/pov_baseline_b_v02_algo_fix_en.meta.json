@@ -19,7 +19,7 @@
   "lang": "en",
   "lexicon_version": "0.2-draft",
   "lexicon_sha256": "97dffff1befdaed841c32d85c914d514bb8da16b72aa2dd976a1233abf060305",
-  "lexicon_path": "/home/bakhturina/code/github/creative-writing-corpus/config/pov_lexicon_psyper_en_de_v0.2.yml",
+  "lexicon_path": "/home/REDACTED/code/github/creative-writing-corpus/config/pov_lexicon_psyper_en_de_v0.2.yml",
   "regex_map_version": "0.1",
   "regex_map_sha256": "f4f2e875cb42e1518172b9add45e8505ad0d2fbd4755915b49eee521ff1cb34b",
   "output_stem": "pov_baseline_b_v02_algo_fix_en",
