@@ -1,31 +1,46 @@
 # Narrative Perspective in English and German Creative Writing Manuals
 
-This project studies how English- and German-language writing manuals explain narrative perspective to aspiring writers. It examines which aspects of perspective the manuals discuss, how they express those ideas in technical and practical language, and which concepts they teach together.
+*Bilingual corpus analysis and computational narratology · Research in progress*
 
-The main methodological challenge is that a manual can explain a narrative technique without naming it. Differences in terminology and in the types of books available in each language can therefore affect the comparison. The repository provides a bilingual corpus analysis pipeline for examining both sources of variation.
+**How do writing manuals teach writers to construct narrative perspective?**
+
+Writing manuals can explain narrative techniques without naming them explicitly. This project investigates how such techniques are expressed in English and German, using a bilingual corpus and a modular passage retrieval and analysis pipeline.
+
+[Research design](docs/research-design.md) · [Methods](docs/analysis_methodology_v2.md) · [Validation](docs/validation.md) · [Documentation](docs/README.md)
+
+## Research questions
+
+- Which aspects of narrative perspective are emphasized in each language?
+- How are concepts expressed through theoretical terminology and practical instructions?
+- Which concepts occur together, and how sensitive are language comparisons to corpus composition and retrieval rules?
 
 ## Corpus and methods
 
-The searchable corpus contains 442 English and 67 German books. It includes practical fiction manuals, teaching and genre-specific guides, and a comparison group of theoretical and academic texts.
+The November 2026 snapshot contains 509 searchable books (442 English, 67 German), including fiction manuals, pedagogical and genre-specific guides, and theoretical comparison material.
 
-**Corpus preparation.** The pipeline combines catalogue records and curated bibliographies, extracts the main text from digital books and splits it into paragraphs. Both languages use the same eligibility rules. The analysis retains books with no matches when calculating corpus frequencies.
+1. **Corpus construction:** bibliographic discovery, deduplication, text extraction, paragraph segmentation and quality control.
+2. **Concept operationalization:** bilingual lexicon covering 36 retrieval concepts, with explicit term and pattern provenance.
+3. **Passage retrieval:** lexical and regular-expression matching, compared with a separate BM25 ranking.
+4. **Comparative analysis:** rates per 10,000 searchable words, book-level prevalence, co-occurrence, category standardization and sensitivity analysis.
+5. **Evaluation:** evidence audits, stratified probability sampling and book-level bootstrap intervals. Human relevance annotation remains pending.
 
-**Passage retrieval.** A bilingual dictionary covers 36 concepts, including grammatical person, narrator participation and focalization. The search uses terms and patterns to identify candidate paragraphs. A separate BM25 ranking retrieves passages for comparison with the dictionary results. One paragraph can receive several concept labels.
+## Research framework
 
-**Comparative analysis.** The analysis measures how often each concept occurs per 10,000 searchable words, how widely it appears across books and which concepts occur in the same paragraph. It also compares the collections under a common mix of book types and checks how the results change when the search criteria are narrowed.
+![Corpus construction, retrieval, analysis and evaluation](docs/figures/framework.svg)
 
-## Research status
+## Current status
 
-Corpus preparation, lexical retrieval and the [descriptive analysis](notebooks/06_narrative_perspective_full_analysis.ipynb) are complete for the November 2026 snapshot. Human review is needed to establish how often retrieved passages actually teach a concept and how much relevant material the search misses. The current counts describe candidate passages.
+| Component | Implementation |
+|---|---|
+| Corpus construction | [Catalogue](src/catalogue/), [preprocessing](src/fulltext/) |
+| Bilingual retrieval | [Lexicon](config/pov_lexicon_psyper_en_de_v0.3.yml), [retrieval modules](src/retrieval/) |
+| Comparative analysis | [Analysis notebook](notebooks/06_narrative_perspective_full_analysis.ipynb), [tables](reports/tables/) |
+| Evaluation | [Validation design](docs/validation.md), [tests](tests/) |
 
-## Reproduce the dictionary audit
+The current counts describe candidate passages, not validated narratological annotations. Precision and recall have not yet been established. Corpus composition and lexical coverage limit cross-language interpretation.
 
-The audit checks which terms and patterns account for the retained matches. It runs on the published assignment tables without access to the books. From the repository root, use Python 3 with the standard library.
+## Explore and reproduce
 
-```bash
-python3 -m unittest discover -s tests/retrieval -p 'test_regex_evidence_audit.py'
-python3 -m src.analysis.strict_broad_proxy
-python3 -m src.analysis.regex_evidence_audit
-```
+[Documentation by topic](docs/README.md) · [Data guide](data/README.md) · [Results guide](reports/README.md) · [Reproduction instructions](docs/reproducibility.md)
 
-The scripts verify the input hashes and write seven CSV tables to `reports/tables/strict_broad_audit/`. They examine matches already found by the original search. Running retrieval again requires the source texts, which are excluded from the repository. The [methods](docs/analysis_methodology_v2.md) describe the corpus snapshot, frequency calculations and sensitivity analyses.
+Selected evidence audits run without the original books. Full retrieval requires authorized access to the source texts. The repository is not a distribution channel for copyrighted books.
