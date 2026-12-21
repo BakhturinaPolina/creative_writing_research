@@ -56,3 +56,24 @@ data/interim/retrieval/*_passages.csv
 data/interim/retrieval/*_passages_*.csv
 data/interim/retrieval/german_audit_review_v04_passages.csv
 data/interim/fulltext/danil_*
+
+# Local environments, build artifacts and temporary exports
+.venv-*/
+venv/
+.coverage
+htmlcov/
+*.tmp
+*.bak
+*.log
+
+# Regenerated legacy BM25 aliases (canonical v0.2 tables remain tracked)
+/data/processed/pov_passage_candidates_*.csv
+/data/processed/pov_passage_candidates_*.meta.json
+
+# Local review exports and passage-text sidecars
+/data/interim/retrieval/*_with_text.csv
+/data/interim/retrieval/*_text_export.csv
+/data/interim/retrieval/*_review_local.csv
+/data/interim/fulltext/cache/
+/data/interim/fulltext/tmp/
+/data/local/
