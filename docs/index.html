@@ -831,7 +831,7 @@ html{scroll-padding-top:72px}body{font-size:16px;line-height:1.55;-webkit-text-s
   .focus-values>div{display:flex;gap:5px 10px;justify-content:space-between;flex-wrap:wrap;margin-top:8px;font-variant-numeric:tabular-nums;font-size:14px}
   #disp-chart circle{cursor:pointer}
   .tablewrap{overscroll-behavior-x:contain}
-  </style><script>(()=>{const hidden=new Set("corpus-history dictionary-rules regex-check book-concentration sensitivity-explorer association-support local-book higher-order standardized-lift analysis-methods report-sources".split(" ")),short=document.getElementById("shortview"),long=document.getElementById("longview"),subs=[...document.querySelectorAll("main .subsection")];
+  </style><script>(()=>{const hidden=new Set("dictionary-rules regex-check book-concentration sensitivity-explorer association-support local-book higher-order standardized-lift analysis-methods report-sources".split(" ")),short=document.getElementById("shortview"),long=document.getElementById("longview"),subs=[...document.querySelectorAll("main .subsection")];
  function mode(full){if(!full)document.querySelectorAll("main details[open]").forEach(d=>d.open=false);for(const x of subs){const b=x.querySelector('.fold-button');if(b&&x.classList.contains('is-folded')===(full||!hidden.has(x.id)))b.click()}
  short.setAttribute("aria-pressed",String(!full));long.setAttribute("aria-pressed",String(full));window.dispatchEvent(new Event('resize'))}
  short.onclick=()=>mode(false);long.onclick=()=>mode(true);
