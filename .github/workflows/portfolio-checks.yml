@@ -12,3 +12,5 @@ jobs:
           python-version: '3.12'
       - run: python scripts/portfolio/check_public_tree.py
       - run: python -m unittest discover -s tests/retrieval -p 'test_regex_evidence_audit.py'
+
+      - run: python scripts/portfolio/export_atlas_relationships.py --check

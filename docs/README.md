@@ -8,6 +8,7 @@
 - [Analysis methodology](analysis_methodology_v2.md)
 - [Validation](validation.md)
 - [Reproducibility](reproducibility.md)
+- [Editorial atlas: sources and relationship estimates](atlas-evidence.md)
 
 ## Technical evidence
 - [Retrieval v0.5 summary](lexical_retrieval_v05_report.md)

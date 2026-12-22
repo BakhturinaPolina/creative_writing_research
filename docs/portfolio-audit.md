@@ -21,3 +21,7 @@ The strict/core/broad table confirms EN unique passage counts 3193/6008/7380. Th
 ## Portfolio documentation integration
 
 New documentation and framework files from portfolio-review were integrated without replacing current main files. Historical copies are retained at original paths to avoid breaking references. Citation metadata identifies the repository maintainer; project-wide contributor and funding attribution remains subject to confirmation. Existing license retained. Atlas unchanged. This is a selective integration, not a branch merge.
+
+## Editorial atlas release — 22 December 2026
+
+The supplied December atlas was edited for clarity without changing its embedded data: the overview and conclusion were added, the review inventory and executed retrieval were distinguished, the evaluation sample description was reconciled (250 passages including 60 non-retrieved), and the simplified reading view folds additional intermediate analyses. The adjusted association estimates were exported from the embedded aggregate data into three CSVs with a deterministic standard-library exporter and consistency checks. See [Atlas evidence](atlas-evidence.md). These exports do not regenerate the original association estimates. The older privacy, rights, contributor attribution and historical-input caveats remain open. No source texts, notebook outputs, historical files or Git history were removed or replaced.
